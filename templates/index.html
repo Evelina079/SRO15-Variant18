@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Учёт финансовых операций</title>
+</head>
+<body>
+    <h1>Учёт финансовых операций</h1>
+
+    <form method="post">
+        <label for="kind">Тип операции</label>
+        <select id="kind" name="kind">
+            <option value="income">Доход</option>
+            <option value="expense">Расход</option>
+        </select>
+
+        <label for="amount">Сумма, ₸</label>
+        <input id="amount" name="amount" type="number"
+               min="0.01" step="0.01" required>
+
+        <label for="description">Описание</label>
+        <input id="description" name="description" required>
+
+        <button type="submit">Добавить</button>
+    </form>
+
+        {% if error %}
+        <p role="alert">{{ error }}</p>
+    {% endif %}
+
+    <h2>Итоги</h2>
+    <p>Доходы: {{ income | money }} ₸</p>
+    <p>Расходы: {{ expense | money }} ₸</p>
+    <p><strong>Баланс: {{ balance | money }} ₸</strong></p>
+
+    <h2>История операций</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Тип</th>
+                <th>Сумма</th>
+                <th>Описание</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for kind, amount, description in operations %}
+                <tr>
+                    <td>{{ "Доход" if kind == "income" else "Расход" }}</td>
+                    <td>{{ amount | money }} ₸</td>
+                    <td>{{ description }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="3">Операций пока нет</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
